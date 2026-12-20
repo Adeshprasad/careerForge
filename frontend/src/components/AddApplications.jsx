@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./AddApplications.css";
+import logo from "../assets/logo.svg";
 
 function AddApplication({ onApplicationAdded }) {
     const [company, setCompany] = useState("");
@@ -424,7 +425,7 @@ function AddApplication({ onApplicationAdded }) {
 
 
                     <div className="add-side-footer">
-                        <span>CF</span>
+                        <img src={logo} alt="CareerForge logo" className="add-side-logo" />
 
                         <div>
                             <strong>

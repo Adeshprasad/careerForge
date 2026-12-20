@@ -1,4 +1,5 @@
 import "./Topbar.css";
+import logo from "../assets/logo.svg";
 
 function Topbar({
     theme,
@@ -18,7 +19,7 @@ function Topbar({
             <div className="topbar-mobile-brand">
 
                 <div className="sidebar-logo">
-                    CF
+                    <img src={logo} alt="CareerForge logo" />
                 </div>
 
                 <strong>

@@ -1,4 +1,5 @@
 import "./Sidebar.css";
+import logo from "../assets/logo.svg";
 
 function Sidebar({
     currentView,
@@ -20,7 +21,7 @@ function Sidebar({
                     }
                     aria-label="Go to Dashboard"
                 >
-                    CF
+                    <img src={logo} alt="" />
                 </button>
 
                 <div>

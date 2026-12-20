@@ -1,4 +1,5 @@
 import "./Settings.css";
+import logo from "../assets/logo.svg";
 
 function Settings({
     theme,
@@ -256,7 +257,7 @@ function Settings({
                     <div className="about-card">
 
                         <div className="about-logo">
-                            CF
+                            <img src={logo} alt="CareerForge logo" />
                         </div>
 
                         <div>
