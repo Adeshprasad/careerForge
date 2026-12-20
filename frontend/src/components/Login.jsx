@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./Auth.css";
+import ShowcasePanel from "./ShowcasePanel";
+import logo from "../assets/logo.svg";
 
 function Login({ onLogin, onRegister }) {
 
@@ -76,129 +78,135 @@ function Login({ onLogin, onRegister }) {
 
 
     return (
-        <main className="auth-page">
+        <div className="auth-split">
 
-            <section className="auth-card">
+            <main className="auth-page">
 
-                {/* Brand */}
+                <section className="auth-card">
 
-                <div className="auth-brand">
+                    {/* Brand */}
 
-                    <div className="auth-logo">
-                        CF
-                    </div>
+                    <div className="auth-brand">
 
-                    <span>
-                        CareerForge
-                    </span>
+                            <img src={logo} alt="CareerForge logo" className="auth-logo-img" />
 
-                </div>
-
-
-                {/* Header */}
-
-                <div className="auth-header">
-
-                    <p className="auth-eyebrow">
-                        WELCOME BACK
-                    </p>
-
-                    <h1>
-                        Sign in to CareerForge
-                    </h1>
-
-                    <p>
-                        Continue managing your applications
-                        and career pipeline.
-                    </p>
-
-                </div>
-
-
-                {/* Error */}
-
-                {error && (
-                    <div className="auth-error">
-                        {error}
-                    </div>
-                )}
-
-
-                {/* Form */}
-
-                <form
-                    className="auth-form"
-                    onSubmit={handleSubmit}
-                >
-
-                    <div className="auth-field">
-
-                        <label>
-                            Email
-                        </label>
-
-                        <input
-                            type="email"
-                            placeholder="you@example.com"
-                            value={email}
-                            onChange={(event) =>
-                                setEmail(event.target.value)
-                            }
-                            required
-                        />
+                        <span>
+                            CareerForge
+                        </span>
 
                     </div>
 
 
-                    <div className="auth-field">
+                    {/* Header */}
 
-                        <label>
-                            Password
-                        </label>
+                    <div className="auth-header">
 
-                        <input
-                            type="password"
-                            placeholder="Enter your password"
-                            value={password}
-                            onChange={(event) =>
-                                setPassword(event.target.value)
-                            }
-                            required
-                        />
+                        <p className="auth-eyebrow">
+                            WELCOME BACK
+                        </p>
+
+                        <h1>
+                            Sign in to CareerForge
+                        </h1>
+
+                        <p>
+                            Continue managing your applications
+                            and career pipeline.
+                        </p>
 
                     </div>
 
 
-                    <button
-                        className="auth-submit"
-                        type="submit"
-                        disabled={loading}
+                    {/* Error */}
+
+                    {error && (
+                        <div className="auth-error">
+                            {error}
+                        </div>
+                    )}
+
+
+                    {/* Form */}
+
+                    <form
+                        className="auth-form"
+                        onSubmit={handleSubmit}
                     >
-                        {loading
-                            ? "Signing in..."
-                            : "Sign in"}
-                    </button>
+
+                        <div className="auth-field">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                placeholder="you@example.com"
+                                value={email}
+                                onChange={(event) =>
+                                    setEmail(event.target.value)
+                                }
+                                required
+                            />
+
+                        </div>
 
 
-                    <button
-                        className="auth-switch"
-                        type="button"
-                        onClick={onRegister}
-                    >
-                        Don't have an account? Create one
-                    </button>
+                        <div className="auth-field">
 
-                </form>
+                            <label>
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(event) =>
+                                    setPassword(event.target.value)
+                                }
+                                required
+                            />
+
+                        </div>
 
 
-                <div className="auth-footer">
-                    Organize your job search. Track every opportunity.
-                </div>
+                        <button
+                            className="auth-submit"
+                            type="submit"
+                            disabled={loading}
+                        >
+                            {loading
+                                ? "Signing in..."
+                                : "Sign in"}
+                        </button>
 
-            </section>
 
-        </main>
+                        <button
+                            className="auth-switch"
+                            type="button"
+                            onClick={onRegister}
+                        >
+                            Don't have an account? Create one
+                        </button>
+
+                    </form>
+
+
+                    <div className="auth-footer">
+                        Organize your job search. Track every opportunity.
+                    </div>
+
+                </section>
+
+            </main>
+
+            <ShowcasePanel />
+
+        </div>
     );
+
+
 }
 
 export default Login;

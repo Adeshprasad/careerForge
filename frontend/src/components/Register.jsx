@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./Auth.css";
+import ShowcasePanel from "./ShowcasePanel";
+import logo from "../assets/logo.svg";
 
 function Register({ onRegister }) {
 
@@ -77,138 +79,142 @@ function Register({ onRegister }) {
 
 
     return (
-        <main className="auth-page">
+        <div className="auth-split">
 
-            <section className="auth-card">
+            <main className="auth-page">
 
-                {/* Brand */}
+                <section className="auth-card">
 
-                <div className="auth-brand">
+                    {/* Brand */}
 
-                    <div className="auth-logo">
-                        CF
-                    </div>
+                    <div className="auth-brand">
 
-                    <span>
-                        CareerForge
-                    </span>
+                            <img src={logo} alt="CareerForge logo" className="auth-logo-img" />
 
-                </div>
-
-
-                {/* Header */}
-
-                <div className="auth-header">
-
-                    <p className="auth-eyebrow">
-                        GET STARTED
-                    </p>
-
-                    <h1>
-                        Create your account
-                    </h1>
-
-                    <p>
-                        Start organizing your applications
-                        and building your career pipeline.
-                    </p>
-
-                </div>
-
-
-                {/* Error */}
-
-                {error && (
-                    <div className="auth-error">
-                        {error}
-                    </div>
-                )}
-
-
-                {/* Form */}
-
-                <form
-                    className="auth-form"
-                    onSubmit={handleSubmit}
-                >
-
-                    <div className="auth-field">
-
-                        <label>
-                            Name
-                        </label>
-
-                        <input
-                            type="text"
-                            placeholder="Your name"
-                            value={name}
-                            onChange={(event) =>
-                                setName(event.target.value)
-                            }
-                            required
-                        />
+                        <span>
+                            CareerForge
+                        </span>
 
                     </div>
 
 
-                    <div className="auth-field">
+                    {/* Header */}
 
-                        <label>
-                            Email
-                        </label>
+                    <div className="auth-header">
 
-                        <input
-                            type="email"
-                            placeholder="you@example.com"
-                            value={email}
-                            onChange={(event) =>
-                                setEmail(event.target.value)
-                            }
-                            required
-                        />
+                        <p className="auth-eyebrow">
+                            GET STARTED
+                        </p>
 
-                    </div>
+                        <h1>
+                            Create your account
+                        </h1>
 
-
-                    <div className="auth-field">
-
-                        <label>
-                            Password
-                        </label>
-
-                        <input
-                            type="password"
-                            placeholder="Create a password"
-                            value={password}
-                            onChange={(event) =>
-                                setPassword(event.target.value)
-                            }
-                            required
-                        />
+                        <p>
+                            Start organizing your applications
+                            and building your career pipeline.
+                        </p>
 
                     </div>
 
 
-                    <button
-                        className="auth-submit"
-                        type="submit"
-                        disabled={loading}
+                    {/* Error */}
+
+                    {error && (
+                        <div className="auth-error">
+                            {error}
+                        </div>
+                    )}
+
+
+                    {/* Form */}
+
+                    <form
+                        className="auth-form"
+                        onSubmit={handleSubmit}
                     >
-                        {loading
-                            ? "Creating account..."
-                            : "Create account"}
-                    </button>
 
-                </form>
+                        <div className="auth-field">
+
+                            <label>
+                                Name
+                            </label>
+
+                            <input
+                                type="text"
+                                placeholder="Your name"
+                                value={name}
+                                onChange={(event) =>
+                                    setName(event.target.value)
+                                }
+                                required
+                            />
+
+                        </div>
 
 
-                <div className="auth-footer">
-                    Your career journey, organized in one place.
-                </div>
+                        <div className="auth-field">
 
-            </section>
+                            <label>
+                                Email
+                            </label>
 
-        </main>
+                            <input
+                                type="email"
+                                placeholder="you@example.com"
+                                value={email}
+                                onChange={(event) =>
+                                    setEmail(event.target.value)
+                                }
+                                required
+                            />
+
+                        </div>
+
+
+                        <div className="auth-field">
+
+                            <label>
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                placeholder="Create a password"
+                                value={password}
+                                onChange={(event) =>
+                                    setPassword(event.target.value)
+                                }
+                                required
+                            />
+
+                        </div>
+
+
+                        <button
+                            className="auth-submit"
+                            type="submit"
+                            disabled={loading}
+                        >
+                            {loading
+                                ? "Creating account..."
+                                : "Create account"}
+                        </button>
+
+                    </form>
+
+
+                    <div className="auth-footer">
+                        Your career journey, organized in one place.
+                    </div>
+
+                </section>
+
+            </main>
+
+            <ShowcasePanel />
+
+        </div>
     );
 }
 

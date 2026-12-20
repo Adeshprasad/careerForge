@@ -69,6 +69,11 @@
     font-weight: 800;
 }
 
+.auth-logo-img {
+    width: 32px;
+    height: 32px;
+}
+
 .auth-brand span {
     color: var(--text);
 
